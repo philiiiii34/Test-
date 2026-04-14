@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Recovery Pro</title>
+  <title>Recovery Pro V5</title>
   <meta name="theme-color" content="#0B1220" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -17,71 +17,58 @@
     <header class="topbar" id="home">
       <div>
         <div class="eyebrow">Recovery Pro</div>
-        <h1>Recovery Dashboard</h1>
-        <p class="subtitle">Training Readiness, mentale Recovery, Schlaf und Herzsignale in einer App.</p>
+        <h1>Recovery Dashboard V5</h1>
+        <p class="subtitle">Adaptive Coaching-App für Schlaf, HRV, Puls, Readiness und Trainingsteuerung.</p>
       </div>
-      <div class="topbar-right">
-        <div class="date-pill" id="todayBadge">Heute</div>
-      </div>
+      <div class="date-pill" id="todayBadge"></div>
     </header>
 
     <nav class="main-nav">
       <a href="#home" class="nav-btn">Home</a>
       <a href="#entry" class="nav-btn">Eintragen</a>
-      <a href="#score-panel" class="nav-btn">Score</a>
+      <a href="#coach" class="nav-btn">Coach</a>
       <a href="#charts" class="nav-btn">Verlauf</a>
+      <a href="#calendar" class="nav-btn">Kalender</a>
       <a href="#history" class="nav-btn">Historie</a>
     </nav>
 
-    <section class="home-grid">
-      <a class="home-card" href="#entry">
+    <section class="hero-home">
+      <div class="hero-card large">
+        <span class="kicker">Heute</span>
+        <strong id="heroTraining">--</strong>
+        <p id="heroRecommendation">Berechne oder lade einen Eintrag, um eine Empfehlung zu sehen.</p>
+      </div>
+      <a href="#entry" class="hero-card">
         <span class="kicker">Daily workflow</span>
         <strong>Eintragen</strong>
-        <p>Tagesdaten in unter 30 Sekunden erfassen.</p>
+        <p>Schlaf, HRV, Puls und Herz-Event in unter 30 Sekunden erfassen.</p>
       </a>
-      <a class="home-card" href="#score-panel">
+      <a href="#charts" class="hero-card">
+        <span class="kicker">Insights</span>
+        <strong>Verlauf</strong>
+        <p>Mehrere Kurven gleichzeitig, 7 / 30 / alle Daten.</p>
+      </a>
+      <a href="#coach" class="hero-card">
         <span class="kicker">Entscheidung</span>
-        <strong>Score</strong>
-        <p>Adaptive Ampel mit klarer Trainingsempfehlung.</p>
-      </a>
-      <a class="home-card" href="#charts">
-        <span class="kicker">Visualisierung</span>
-        <strong>Verlauf & Diagramme</strong>
-        <p>Mehrere Kurven gleichzeitig, 7/30/alle Tage.</p>
-      </a>
-      <a class="home-card" href="#history">
-        <span class="kicker">Archiv</span>
-        <strong>Historie & Kalender</strong>
-        <p>Einträge, Monatsansicht und Wochenhistorie Januar–April.</p>
+        <strong>Score & Coach</strong>
+        <p>Readiness, Mental, Physical, Sleep plus klare Handlungsempfehlung.</p>
       </a>
     </section>
 
     <main class="grid">
-      <section class="card hero" id="score-panel">
+      <section class="card hero" id="coach">
         <div class="hero-grid">
           <div>
             <div class="section-label">Training Readiness</div>
             <div class="big-score" id="trainingScore">--</div>
             <div class="status-badge neutral" id="trainingBadge">Werte eingeben</div>
-            <p class="recommendation" id="recommendation">Die App passt die Bewertung an deine aktuelle Baseline an.</p>
+            <p class="recommendation" id="recommendation">Die Bewertung ist adaptiv und berücksichtigt deine aktuelle Baseline statt eines unrealistischen Idealwerts.</p>
           </div>
           <div class="metric-row">
-            <div class="mini-card">
-              <span>Training</span>
-              <strong id="trainingScoreMini">--</strong>
-            </div>
-            <div class="mini-card">
-              <span>Mental</span>
-              <strong id="mentalScoreMini">--</strong>
-            </div>
-            <div class="mini-card">
-              <span>Körperlich</span>
-              <strong id="physicalScoreMini">--</strong>
-            </div>
-            <div class="mini-card">
-              <span>Sleep</span>
-              <strong id="sleepScoreMini">--</strong>
-            </div>
+            <div class="mini-card"><span>Training</span><strong id="trainingScoreMini">--</strong></div>
+            <div class="mini-card"><span>Mental</span><strong id="mentalScoreMini">--</strong></div>
+            <div class="mini-card"><span>Körperlich</span><strong id="physicalScoreMini">--</strong></div>
+            <div class="mini-card"><span>Sleep</span><strong id="sleepScoreMini">--</strong></div>
           </div>
         </div>
       </section>
@@ -151,9 +138,9 @@
 
       <section class="card">
         <div class="card-header">
-          <h2>Heutige Bewertung</h2>
+          <h2>Coach-Ansicht</h2>
         </div>
-        <div class="score-grid">
+        <div class="coach-grid">
           <div class="score-box"><span>Baby-Nacht</span><strong id="babyNightOut">--</strong></div>
           <div class="score-box"><span>Schlafdauer</span><strong id="sleepOut">--</strong></div>
           <div class="score-box"><span>Wachzeit</span><strong id="awakeOut">--</strong></div>
@@ -163,6 +150,8 @@
           <div class="score-box"><span>Puls</span><strong id="rhrOut">--</strong></div>
           <div class="score-box"><span>Training</span><strong id="trainingOut">--</strong></div>
           <div class="score-box"><span>Mental</span><strong id="mentalOut">--</strong></div>
+          <div class="score-box"><span>Körperlich</span><strong id="physicalOut">--</strong></div>
+          <div class="score-box"><span>Sleep</span><strong id="sleepScoreOut">--</strong></div>
         </div>
         <ul class="insight-list" id="insightList">
           <li>Nach dem Berechnen erscheinen hier konkrete Hinweise.</li>
@@ -170,9 +159,7 @@
       </section>
 
       <section class="card">
-        <div class="card-header">
-          <h2>Score-Erklärung</h2>
-        </div>
+        <div class="card-header"><h2>Score-Erklärung</h2></div>
         <div class="explain-grid">
           <div class="explain-card">
             <h3>Training Readiness</h3>
@@ -180,15 +167,15 @@
           </div>
           <div class="explain-card">
             <h3>Mental Recovery</h3>
-            <p>Wie gut dein Kopf erholt ist. Vor allem aus Wachzeit, REM und Schlafkontinuität abgeleitet.</p>
+            <p>Bewertet vor allem Schlafkontinuität, Wachzeit und REM. Je höher, desto klarer und belastbarer fühlt sich dein System mental an.</p>
           </div>
           <div class="explain-card">
             <h3>Körperliche Recovery</h3>
-            <p>Wie gut dein vegetatives und körperliches System wirkt. Vor allem aus HRV, Puls und Tiefschlaf.</p>
+            <p>Bewertet HRV, Puls und Tiefschlaf relativ zu deiner adaptiven Baseline. Hohe Werte sprechen für gute physiologische Erholung.</p>
           </div>
           <div class="explain-card">
             <h3>Sleep Score</h3>
-            <p>Gesamte Schlafqualität aus Dauer, Fragmentierung, REM und Tiefschlaf.</p>
+            <p>Schlafdauer, Fragmentierung, REM und Tiefschlaf. Hohe Dauer allein reicht nicht, wenn die Nacht stark zerhackt war.</p>
           </div>
         </div>
       </section>
@@ -216,10 +203,8 @@
         <div class="legend" id="legend"></div>
       </section>
 
-      <section class="card">
-        <div class="card-header">
-          <h2>Kalender</h2>
-        </div>
+      <section class="card" id="calendar">
+        <div class="card-header"><h2>Kalender</h2></div>
         <div class="calendar-nav">
           <button class="ghost-btn" id="prevMonthBtn" type="button">◀</button>
           <strong id="calendarTitle">Monat</strong>
@@ -229,9 +214,7 @@
       </section>
 
       <section class="card">
-        <div class="card-header">
-          <h2>Wochenhistorie Januar–April</h2>
-        </div>
+        <div class="card-header"><h2>Wochenhistorie Januar–April</h2></div>
         <div class="table-wrap">
           <table>
             <thead>
@@ -239,6 +222,7 @@
                 <th>Woche</th>
                 <th>HRV</th>
                 <th>Ruhepuls</th>
+                <th>Schlaf</th>
                 <th>Kommentar</th>
               </tr>
             </thead>

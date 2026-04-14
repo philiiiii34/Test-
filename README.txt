@@ -1,25 +1,19 @@
-Recovery Pro V4
+Recovery Pro V5
 
 Enthalten:
-- Premium-ähnliches App-Layout mit Home-Screen
+- Premium-ähnliches Home-Screen-Layout
 - adaptive Score-Logik
-- Ampel-Logik:
-  0-39 Regeneration
-  40-64 reduziert trainierbar
-  65-79 normal trainierbar
-  80+ hoher Spielraum
 - Training Readiness, Mental Recovery, Körperliche Recovery, Sleep Score
 - mehrere Kurven gleichzeitig im Verlauf
 - Kalender
 - Historie
-- Wochenhistorie Januar-April (soweit aus deinen vorhandenen Screens/PDFs ableitbar)
+- Wochenhistorie Januar–April
 - Tageshistorie für April
+- klare Coach-Empfehlungen
 
 Hinweis:
-Januar bis April liegen hier nicht vollständig als Tagesdaten vor, sondern:
-- April als Tagesdaten
-- Januar bis April zusätzlich als Wochenhistorie
-Für komplette Tagesdaten müsste später ein Import aus CSV oder weiteren Screens ergänzt werden.
+Januar bis März liegen aktuell als Wochenhistorie vor, nicht als vollständige Tageshistorie.
+Für komplette Tagesdaten wäre ein CSV-Import der Health-Daten der nächste sinnvolle Schritt.
 
 Installation:
 1. ZIP entpacken
