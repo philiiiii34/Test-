@@ -1,6 +1,6 @@
 {
-  "name": "Recovery Dashboard V2",
-  "short_name": "Recovery",
+  "name": "Recovery Dashboard V3",
+  "short_name": "Recovery V3",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0b0d12",
