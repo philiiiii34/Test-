@@ -1,84 +1,161 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Recovery Dashboard V3</title>
-  <meta name="theme-color" content="#0b0d12">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Recovery">
-  <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="icons/icon-192.png">
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Recovery Pro</title>
+  <meta name="theme-color" content="#0B1220" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Recovery Pro" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="app-shell">
-    <header class="topbar">
+  <div class="shell">
+    <header class="topbar" id="home">
       <div>
-        <p class="eyebrow">Personal Health PWA</p>
-        <h1>Recovery Dashboard V3</h1>
+        <div class="eyebrow">Recovery Pro</div>
+        <h1>Recovery Dashboard</h1>
+        <p class="subtitle">Training Readiness, mentale Recovery, Schlaf und Herzsignale in einer App.</p>
       </div>
-      <div class="status-pill" id="todayBadge">Heute</div>
+      <div class="topbar-right">
+        <div class="date-pill" id="todayBadge">Heute</div>
+      </div>
     </header>
 
+    <nav class="main-nav">
+      <a href="#home" class="nav-btn">Home</a>
+      <a href="#entry" class="nav-btn">Eintragen</a>
+      <a href="#score-panel" class="nav-btn">Score</a>
+      <a href="#charts" class="nav-btn">Verlauf</a>
+      <a href="#history" class="nav-btn">Historie</a>
+    </nav>
+
+    <section class="home-grid">
+      <a class="home-card" href="#entry">
+        <span class="kicker">Daily workflow</span>
+        <strong>Eintragen</strong>
+        <p>Tagesdaten in unter 30 Sekunden erfassen.</p>
+      </a>
+      <a class="home-card" href="#score-panel">
+        <span class="kicker">Entscheidung</span>
+        <strong>Score</strong>
+        <p>Adaptive Ampel mit klarer Trainingsempfehlung.</p>
+      </a>
+      <a class="home-card" href="#charts">
+        <span class="kicker">Visualisierung</span>
+        <strong>Verlauf & Diagramme</strong>
+        <p>Mehrere Kurven gleichzeitig, 7/30/alle Tage.</p>
+      </a>
+      <a class="home-card" href="#history">
+        <span class="kicker">Archiv</span>
+        <strong>Historie & Kalender</strong>
+        <p>Einträge, Monatsansicht und Wochenhistorie Januar–April.</p>
+      </a>
+    </section>
+
     <main class="grid">
-      <section class="card hero">
-        <div class="hero-row">
+      <section class="card hero" id="score-panel">
+        <div class="hero-grid">
           <div>
-            <p class="section-label">Training Readiness</p>
-            <div id="trainingScore" class="big-score">--</div>
-            <div id="trainingLabel" class="readiness-label neutral">Werte eingeben</div>
+            <div class="section-label">Training Readiness</div>
+            <div class="big-score" id="trainingScore">--</div>
+            <div class="status-badge neutral" id="trainingBadge">Werte eingeben</div>
+            <p class="recommendation" id="recommendation">Die App passt die Bewertung an deine aktuelle Baseline an.</p>
           </div>
-          <div class="hero-metrics">
-            <div class="mini-stat"><span>Mentale Recovery</span><strong id="mentalScoreOut">--</strong></div>
-            <div class="mini-stat"><span>Körperliche Recovery</span><strong id="recoveryScoreOut">--</strong></div>
-            <div class="mini-stat"><span>Sleep</span><strong id="sleepScoreOut">--</strong></div>
+          <div class="metric-row">
+            <div class="mini-card">
+              <span>Training</span>
+              <strong id="trainingScoreMini">--</strong>
+            </div>
+            <div class="mini-card">
+              <span>Mental</span>
+              <strong id="mentalScoreMini">--</strong>
+            </div>
+            <div class="mini-card">
+              <span>Körperlich</span>
+              <strong id="physicalScoreMini">--</strong>
+            </div>
+            <div class="mini-card">
+              <span>Sleep</span>
+              <strong id="sleepScoreMini">--</strong>
+            </div>
           </div>
         </div>
-        <p id="recommendation" class="recommendation">Die App trennt Training, mentale Recovery und körperliche Recovery.</p>
       </section>
 
-      <section class="card">
+      <section class="card" id="entry">
         <div class="card-header">
           <h2>Tagesdaten</h2>
-          <button class="ghost-button" id="useTodayBtn" type="button">Heute setzen</button>
+          <div class="toolbar">
+            <button class="ghost-btn" id="setTodayBtn" type="button">Heute setzen</button>
+            <button class="ghost-btn" id="copyLastBtn" type="button">Letzten Eintrag kopieren</button>
+          </div>
         </div>
 
         <form id="entryForm" class="form-grid">
           <label>
             <span>Datum</span>
-            <input id="date" type="date" required>
+            <input id="date" type="date" required />
           </label>
 
-          <div class="duration-group">
-            <label><span>Schlafdauer Stunden</span><input id="sleepHours" type="number" min="0" max="24" placeholder="6" required></label>
-            <label><span>Schlafdauer Minuten</span><input id="sleepMins" type="number" min="0" max="59" placeholder="45" required></label>
+          <div class="two-col">
+            <label>
+              <span>Schlaf Stunden</span>
+              <input id="sleepHours" type="number" min="0" max="24" required />
+            </label>
+            <label>
+              <span>Schlaf Minuten</span>
+              <input id="sleepMinutes" type="number" min="0" max="59" required />
+            </label>
           </div>
 
-          <label><span>Wachzeit (Min)</span><input id="awakeMinutes" type="number" min="0" placeholder="25" required></label>
-          <label><span>REM (Min)</span><input id="remMinutes" type="number" min="0" placeholder="95" required></label>
-          <label><span>Tiefschlaf (Min)</span><input id="deepMinutes" type="number" min="0" placeholder="65" required></label>
-          <label><span>HRV (ms)</span><input id="hrv" type="number" min="0" step="0.1" placeholder="48.2" required></label>
-          <label><span>Ruhepuls / Schlafpuls (bpm)</span><input id="rhr" type="number" min="0" step="0.1" placeholder="57" required></label>
+          <label>
+            <span>Wachzeit (Min)</span>
+            <input id="awakeMinutes" type="number" min="0" required />
+          </label>
+
+          <label>
+            <span>REM (Min)</span>
+            <input id="remMinutes" type="number" min="0" required />
+          </label>
+
+          <label>
+            <span>Tiefschlaf (Min)</span>
+            <input id="deepMinutes" type="number" min="0" required />
+          </label>
+
+          <label>
+            <span>HRV (ms)</span>
+            <input id="hrv" type="number" min="0" step="0.1" required />
+          </label>
+
+          <label>
+            <span>Ruhepuls / Schlafpuls (bpm)</span>
+            <input id="rhr" type="number" min="0" step="0.1" required />
+          </label>
 
           <label class="checkbox-row">
-            <input id="heartEvent" type="checkbox">
+            <input id="heartEvent" type="checkbox" />
             <span>Herz-Ereignis / auffälliger Tag</span>
           </label>
 
-          <div class="button-row">
-            <button class="primary-button" type="submit">Eintrag speichern</button>
-            <button class="secondary-button" id="previewBtn" type="button">Nur berechnen</button>
+          <div class="form-actions">
+            <button class="primary-btn" type="submit">Eintrag speichern</button>
+            <button class="secondary-btn" id="previewBtn" type="button">Nur berechnen</button>
           </div>
         </form>
       </section>
 
       <section class="card">
-        <div class="card-header"><h2>Heutige Bewertung</h2></div>
+        <div class="card-header">
+          <h2>Heutige Bewertung</h2>
+        </div>
         <div class="score-grid">
           <div class="score-box"><span>Baby-Nacht</span><strong id="babyNightOut">--</strong></div>
-          <div class="score-box"><span>Schlafdauer</span><strong id="sleepHoursOut">--</strong></div>
+          <div class="score-box"><span>Schlafdauer</span><strong id="sleepOut">--</strong></div>
           <div class="score-box"><span>Wachzeit</span><strong id="awakeOut">--</strong></div>
           <div class="score-box"><span>REM</span><strong id="remOut">--</strong></div>
           <div class="score-box"><span>Tief</span><strong id="deepOut">--</strong></div>
@@ -87,49 +164,102 @@
           <div class="score-box"><span>Training</span><strong id="trainingOut">--</strong></div>
           <div class="score-box"><span>Mental</span><strong id="mentalOut">--</strong></div>
         </div>
-        <ul id="insights" class="insight-list"><li>Nach dem Ausfüllen erscheinen hier konkrete Hinweise.</li></ul>
+        <ul class="insight-list" id="insightList">
+          <li>Nach dem Berechnen erscheinen hier konkrete Hinweise.</li>
+        </ul>
       </section>
 
-      <section class="card chart-card">
+      <section class="card">
+        <div class="card-header">
+          <h2>Score-Erklärung</h2>
+        </div>
+        <div class="explain-grid">
+          <div class="explain-card">
+            <h3>Training Readiness</h3>
+            <p>0–39 = Regeneration. 40–64 = reduziert trainierbar. 65–79 = normal trainierbar. 80+ = hoher Spielraum.</p>
+          </div>
+          <div class="explain-card">
+            <h3>Mental Recovery</h3>
+            <p>Wie gut dein Kopf erholt ist. Vor allem aus Wachzeit, REM und Schlafkontinuität abgeleitet.</p>
+          </div>
+          <div class="explain-card">
+            <h3>Körperliche Recovery</h3>
+            <p>Wie gut dein vegetatives und körperliches System wirkt. Vor allem aus HRV, Puls und Tiefschlaf.</p>
+          </div>
+          <div class="explain-card">
+            <h3>Sleep Score</h3>
+            <p>Gesamte Schlafqualität aus Dauer, Fragmentierung, REM und Tiefschlaf.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="card chart-card" id="charts">
         <div class="card-header">
           <h2>Verlauf</h2>
           <div class="toolbar">
-            <div class="toggle-group">
-              <button class="toggle active" data-range="7" type="button">7 Tage</button>
-              <button class="toggle" data-range="30" type="button">30 Tage</button>
-              <button class="toggle" data-range="all" type="button">Alle</button>
-            </div>
-            <div class="toggle-group">
-              <button class="metric-toggle active" data-metric="training" type="button">Training</button>
-              <button class="metric-toggle" data-metric="mental" type="button">Mental</button>
-              <button class="metric-toggle" data-metric="recovery" type="button">Recovery</button>
-              <button class="metric-toggle" data-metric="hrv" type="button">HRV</button>
-              <button class="metric-toggle" data-metric="rhr" type="button">Puls</button>
-            </div>
+            <button class="toggle-btn active" data-range="7" type="button">7 Tage</button>
+            <button class="toggle-btn" data-range="30" type="button">30 Tage</button>
+            <button class="toggle-btn" data-range="all" type="button">Alle</button>
           </div>
         </div>
-        <canvas id="trendChart" height="260"></canvas>
-      </section>
 
-      <section class="card">
-        <div class="card-header"><h2>Kalender</h2></div>
-        <div class="calendar-nav">
-          <button class="ghost-button" id="prevMonth" type="button">◀</button>
-          <strong id="calendarTitle">Monat</strong>
-          <button class="ghost-button" id="nextMonth" type="button">▶</button>
+        <div class="toolbar wrap">
+          <button class="metric-btn active" data-metric="training" type="button">Training</button>
+          <button class="metric-btn active" data-metric="mental" type="button">Mental</button>
+          <button class="metric-btn active" data-metric="physical" type="button">Körperlich</button>
+          <button class="metric-btn" data-metric="sleep" type="button">Sleep</button>
+          <button class="metric-btn" data-metric="hrv" type="button">HRV</button>
+          <button class="metric-btn" data-metric="rhr" type="button">Puls</button>
         </div>
-        <div id="calendarGrid" class="calendar-grid"></div>
+
+        <canvas id="trendChart" height="320"></canvas>
+        <div class="legend" id="legend"></div>
       </section>
 
       <section class="card">
         <div class="card-header">
+          <h2>Kalender</h2>
+        </div>
+        <div class="calendar-nav">
+          <button class="ghost-btn" id="prevMonthBtn" type="button">◀</button>
+          <strong id="calendarTitle">Monat</strong>
+          <button class="ghost-btn" id="nextMonthBtn" type="button">▶</button>
+        </div>
+        <div class="calendar-grid" id="calendarGrid"></div>
+      </section>
+
+      <section class="card">
+        <div class="card-header">
+          <h2>Wochenhistorie Januar–April</h2>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Woche</th>
+                <th>HRV</th>
+                <th>Ruhepuls</th>
+                <th>Kommentar</th>
+              </tr>
+            </thead>
+            <tbody id="weeklyHistory"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" id="history">
+        <div class="card-header">
           <h2>Historie</h2>
           <div class="toolbar">
-            <button class="ghost-button" id="exportBtn" type="button">JSON exportieren</button>
-            <label class="ghost-button upload-label">JSON importieren<input id="importFile" type="file" accept=".json" hidden></label>
-            <button class="ghost-button danger" id="clearBtn" type="button">Alles löschen</button>
+            <button class="ghost-btn" id="exportBtn" type="button">JSON exportieren</button>
+            <label class="ghost-btn upload-btn">
+              JSON importieren
+              <input id="importFile" type="file" accept=".json" hidden />
+            </label>
+            <button class="ghost-btn danger" id="clearBtn" type="button">Tagesdaten löschen</button>
           </div>
         </div>
+
         <div class="table-wrap">
           <table>
             <thead>
@@ -137,7 +267,8 @@
                 <th>Datum</th>
                 <th>Training</th>
                 <th>Mental</th>
-                <th>Recovery</th>
+                <th>Körperlich</th>
+                <th>Sleep</th>
                 <th>Status</th>
                 <th>Baby</th>
                 <th>Aktion</th>
@@ -150,11 +281,11 @@
     </main>
   </div>
 
-<script src="app.js"></script>
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js'));
-}
-</script>
+  <script src="app.js"></script>
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => navigator.serviceWorker.register('./service-worker.js'));
+    }
+  </script>
 </body>
 </html>

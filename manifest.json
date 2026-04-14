@@ -1,10 +1,10 @@
 {
-  "name": "Recovery Dashboard V3",
-  "short_name": "Recovery V3",
+  "name": "Recovery Pro",
+  "short_name": "Recovery Pro",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0b0d12",
-  "theme_color": "#0b0d12",
+  "background_color": "#0B1220",
+  "theme_color": "#0B1220",
   "icons": [
     {
       "src": "icons/icon-192.png",
